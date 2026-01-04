@@ -1,6 +1,7 @@
 # Waste Hotspot Mapping Platform
 
 A full-stack web application to identify and visualize garbage-prone locations using an interactive map.
+Live Application (Demo) - https://waste-hotspot-mapping.onrender.com/
 
 ## Features
 - Waste hotspot submission

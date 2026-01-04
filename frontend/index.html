@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- frontend/index.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waste Hotspot Mapping</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <header>
+    <h1>Waste Hotspot Mapping</h1>
+    <div>
+      <button id="openTipsBtn" class="btn btn-secondary">Tips</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="map-section">
+      <h2>Waste Hotspot Dashboard</h2>
+      <div id="map"></div>
+    </section>
+
+    <section class="panel">
+      <div class="form-card">
+        <h3>Report Waste</h3>
+        <form id="reportForm">
+          <label>Location Name
+            <input type="text" id="name" required />
+          </label>
+
+          <label>Latitude
+            <input type="number" step="any" id="latitude" required />
+          </label>
+
+          <label>Longitude
+            <input type="number" step="any" id="longitude" required />
+          </label>
+
+          <label>Waste Type
+            <select id="wasteType">
+              <option>Plastic</option>
+              <option>Food</option>
+              <option>Mixed</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>Severity
+            <select id="severity">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+
+          <label>Description
+            <textarea id="description" rows="3"></textarea>
+          </label>
+
+          <label>Photo (optional)
+            <input type="file" id="photo" name="photo" accept="image/*" />
+          </label>
+
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+      <div class="tips-card">
+        <h3>Recycling & Waste Segregation Tips</h3>
+        <ul>
+          <li>Separate wet and dry waste</li>
+          <li>Recycle clean plastics and metals</li>
+          <li>Keep e-waste separate</li>
+          <li>Avoid single-use plastics</li>
+          <li>Compost organic waste where possible</li>
+        </ul>
+        <div style="margin-top:12px;text-align:right">
+          <button id="openTipsInline" class="btn btn-primary">Open Tips</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tips Sidebar (hidden by default) -->
+  <aside id="tipsSidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <h3>Recycling & Waste Segregation Tips</h3>
+      <div class="sidebar-controls">
+        <button id="maximizeTips" class="btn btn-secondary" title="Expand">⤢</button>
+        <button id="closeTips" class="btn btn-secondary" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="sidebar-body">
+      <ul>
+        <li>Separate wet and dry waste</li>
+        <li>Recycle clean plastics and metals</li>
+        <li>Keep e-waste separate</li>
+        <li>Avoid single-use plastics</li>
+        <li>Compost organic waste where possible</li>
+      </ul>
+      <p class="small">Tip: click the expand button to enlarge.</p>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
